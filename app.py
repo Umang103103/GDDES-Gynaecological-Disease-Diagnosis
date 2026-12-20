@@ -13,9 +13,10 @@ from wordcloud import WordCloud
 from collections import Counter
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-from nltk.tokenize import word_tokenize
-from nltk.corpus import stopwords
-stop_words = set(stopwords.words('english'))
+from nltk.tokenize import wordpunct_tokenize
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+
+stop_words = set(ENGLISH_STOP_WORDS)
 from nltk.stem import PorterStemmer
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
