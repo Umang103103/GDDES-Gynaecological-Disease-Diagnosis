@@ -271,15 +271,13 @@ def prediction():
 
     return render_template('prediction.html')
 
-@app.route('/voice', methods = ["GET", "POST"])
+@app.route('/voice', methods=["GET", "POST"])
 def voice():
-    my_text = None
-    translated_text = None
     if request.method == "POST":
-        language = request.form["language"]
+        language_code = request.form.get("language", "").strip()
+        my_text = request.form.get("transcript", "").strip()
 
-        # Dictionary of Indian languages
-        indian_languages = {
+        supported_languages = {
             'hi': 'Hindi',
             'bn': 'Bengali',
             'ta': 'Tamil',
@@ -296,149 +294,105 @@ def voice():
             'ne': 'Nepali'
         }
 
-        # Print available languages for the user to choose
-        print("Available Indian languages:")
-        for code, lang in indian_languages.items():
-            print(f"{code}: {lang}")
+        if language_code not in supported_languages:
+            return render_template(
+                'voice.html',
+                error="Please select a valid language."
+            )
 
-        # Get user input for the language code
-        language_code = language.strip()
+        if not my_text:
+            return render_template(
+                'voice.html',
+                error="No speech was detected. Please try again."
+            )
 
-        # Validate user input
-        if language_code not in indian_languages:
-            print("Invalid language code.")
-            exit()
-
-        # Create a speech recognition object
-        r = sr.Recognizer()
-
-        # Use the microphone as the audio source
-        with sr.Microphone() as source:
-            print(f"Please say something in {indian_languages[language_code]}:")
-            audio = r.listen(source)
-
-        # Save the audio file
-        with open("input.wav", "wb") as f:
-            f.write(audio.get_wav_data())
-
-        # Recognize the speech
         try:
-            my_text = r.recognize_google(audio, language=f"{language_code}-IN")
-            print("You said: " + my_text)
-        except sr.UnknownValueError:
-            print("Could not understand audio")
-        except sr.RequestError as e:
-            print("Could not request results; {0}".format(e))
-            exit()
+            # Translate recognized speech into English
+            translator = Translator()
+            translated_text = translator.translate(
+                my_text, dest="en"
+            ).text
 
-        # Translate the text to English
-        translator = Translator()
-        translated_text = translator.translate(my_text, dest="en").text
-        print("Translated text To English : " + translated_text)
+            # Preprocess text for review comparison
+            def preprocess_text(text):
+                ps = PorterStemmer()
+                words = wordpunct_tokenize(
+                    re.sub(r'[^a-zA-Z]', ' ', text.lower())
+                )
+                processed = [
+                    ps.stem(word)
+                    for word in words
+                    if word not in stop_words
+                ]
+                return ' '.join(processed)
 
-        # Convert the translated text to speech
-        # output = gTTS(text=translated_text, lang="en", slow=True)
-        # output.save("static/saves_audio/output.mp3")
-        # os.system("start output.mp3")
-        
+            # Find the most similar review using TF-IDF
+            def find_most_similar_review(input_text, reviews_df):
+                processed_input = preprocess_text(input_text)
 
+                processed_reviews = reviews_df['Review'].fillna('').apply(
+                    preprocess_text
+                )
 
+                if not processed_input or processed_reviews.empty:
+                    return "No similar review was found."
 
-        # For Reviews Comparision
+                vectorizer = TfidfVectorizer()
+                review_vectors = vectorizer.fit_transform(
+                    processed_reviews.tolist() + [processed_input]
+                )
 
-        def preprocess_text(text):## ["revn ["rnbnnfn"]p"]
-            """
-            Preprocesses the input text by removing non-alphabetic characters,
-            converting to lowercase, tokenizing, stemming, and removing stopwords.
-            
-            Parameters:
-            text (str): The input text to preprocess.
-            
-            Returns:
-            str: The processed text.
-            """
-            ps = PorterStemmer()
-            
-            # Download required NLTK resources
-            nltk.download('stopwords', quiet=True)
-            nltk.download('punkt', quiet=True)
-            nltk.download('punkt_tab', quiet=True)
+                similarities = cosine_similarity(
+                    review_vectors[-1],
+                    review_vectors[:-1]
+                )
 
-            stop_words = set(stopwords.words('english'))
-            
-            # Remove non-alphabetic characters
-            text = re.sub('[^a-zA-Z]', ' ', text)
-            
-            # Convert to lowercase
-            text = text.lower()
-            
-            # Tokenize the text
-            words = word_tokenize(text)
-            
-            # Remove stopwords and apply stemming
-            processed_words = [ps.stem(word) for word in words if word not in stop_words]
-            
-            # Join the processed words back into a string
-            processed_text = ' '.join(processed_words)
-            
-            return processed_text
+                best_index = similarities.argmax()
+                return reviews_df['Review'].iloc[best_index]
 
-        def find_most_similar_review(input_text, df):
-            """
-            Finds the review most similar to the input text based on cosine similarity.
-            
-            Parameters:
-            input_text (str): The input text to compare with the reviews.
-            df (pd.DataFrame): DataFrame containing a 'clean_review' column with reviews.
-            
-            Returns:
-            str: The most similar review from the dataframe.
-            """
-            # Preprocess the input text
-            input_text_processed = preprocess_text(input_text)
-            
-            # Preprocess the reviews in the dataframe
-            df['processed_review'] = df['Review'].apply(preprocess_text)
-            
-            # Create a list of processed reviews
-            reviews = df['processed_review'].tolist()
-            
-            # Append the input text to the list of reviews
-            reviews.append(input_text_processed)
-            
-            # Compute TF-IDF vectors
-            vectorizer = TfidfVectorizer()
-            tfidf_matrix = vectorizer.fit_transform(reviews)
-            
-            # Compute cosine similarity
-            cosine_sim = cosine_similarity(tfidf_matrix[-1], tfidf_matrix[:-1])
-            
-            # Get the index of the most similar review
-            most_similar_index = cosine_sim.argmax()
-            
-            # Return the most similar review
-            return df['Review'].iloc[most_similar_index]
+            most_similar_review = find_most_similar_review(
+                translated_text, df
+            )
 
+            # Translate the matching review into the selected language
+            translator2 = Translator()
+            translated_text2 = translator2.translate(
+                most_similar_review,
+                dest=language_code
+            ).text
 
-        input_text = translated_text
-        # Find the most similar review
-        most_similar_review = find_most_similar_review(input_text, df)
-        print(f"Most similar review: {most_similar_review}")
+            # Generate spoken response
+            audio_directory = os.path.join(
+                BASE_DIR, 'static', 'saves_audio'
+            )
+            os.makedirs(audio_directory, exist_ok=True)
 
+            audio_path = os.path.join(
+                audio_directory, 'output.mp3'
+            )
 
-        # Translate the text to user language
-        translator2 = Translator()
-        translated_text2 = translator2.translate(most_similar_review, dest=language_code).text
-        print("Translated text to user lang: " + translated_text2)
+            output = gTTS(
+                text=translated_text2,
+                lang=language_code,
+                slow=True
+            )
+            output.save(audio_path)
 
-        # Convert the translated text to speech
-        output2 = gTTS(text=translated_text2, lang=language_code, slow=True)
-        output2.save("static/saves_audio/output.mp3")
-        # os.system("start output.mp3")
+            return render_template(
+                'voice.html',
+                my_text=my_text,
+                translated_text=translated_text,
+                most_similar_review=most_similar_review,
+                audio_ready=True
+            )
 
+        except Exception as error:
+            app.logger.exception("Voice processing failed")
+            return render_template(
+                'voice.html',
+                error="Voice processing failed. Please try again."
+            )
 
-
-        return render_template('voice.html', my_text = my_text, translated_text = translated_text, most_similar_review = most_similar_review)
     return render_template('voice.html')
 
 

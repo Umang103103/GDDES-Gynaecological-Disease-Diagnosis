@@ -1,92 +1,236 @@
-{% extends 'index.html' %}
+{% extends 'index.html' %} {% block extra_styles %}
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+/>
 
-{% block extra_styles %}
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <style>
-    body {
-        background-image: url("/static/imgs/Surgeon.jpg");
-    }
+  body {
+    background-image: url("/static/imgs/Surgeon.jpg");
+  }
+
+  .voice-container {
+    background-color: rgba(57, 118, 175, 0.9);
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 150px;
+    margin-bottom: 50px;
+  }
+
+  .voice-container button {
+    font-size: 1.2rem;
+    padding: 12px 22px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+  }
+
+  #talkButton {
+    background-color: #4caf50;
+  }
+
+  #stopButton {
+    background-color: #d9534f;
+  }
+
+  #status {
+    color: white;
+    margin-top: 20px;
+  }
+
+  .review {
+    margin-top: 30px;
+    color: wheat;
+    overflow-wrap: anywhere;
+  }
 </style>
-{% endblock %}
+{% endblock %} {% block navbar %}
+<li class="nav-item">
+  <a class="nav-link" href="{{url_for('home')}}">Home</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="{{url_for('model')}}">Model</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="{{url_for('prediction')}}">Prediction</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link active" href="{{url_for('voice')}}">Voice</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="{{url_for('index')}}">Logout</a>
+</li>
+{% endblock %} {% block content %}
+<div class="container voice-container">
+  <h1>Translate Voice to Text</h1>
 
-{% block navbar %}
-<li class="nav-item">
-    <a class="nav-link" href="{{url_for('home')}}">Home</a>
-</li>
-<li class="nav-item">
-    <a class="nav-link " href="{{url_for('model')}}">Model</a>
-</li>
-<li class="nav-item">
-    <a class="nav-link" href="{{url_for('prediction')}}">Prediction</a>
-</li>
-<li class="nav-item">
-    <a class="nav-link active" href="{{url_for('voice')}}">Voice</a>
-</li>
-<li class="nav-item">
-    <a class="nav-link" href="{{url_for('index')}}">Logout</a>
-</li>
-{% endblock %}
+  <form id="voiceForm" action="{{ url_for('voice') }}" method="POST">
+    <select
+      name="language"
+      id="language"
+      required
+      style="font-size: 1.2rem; padding: 10px; border-radius: 5px"
+    >
+      <option value="">Select Language</option>
+      <option value="hi">Hindi</option>
+      <option value="bn">Bengali</option>
+      <option value="ta">Tamil</option>
+      <option value="te">Telugu</option>
+      <option value="kn">Kannada</option>
+      <option value="ml">Malayalam</option>
+      <option value="gu">Gujarati</option>
+      <option value="mr">Marathi</option>
+      <option value="or">Odia</option>
+      <option value="pa">Punjabi</option>
+      <option value="as">Assamese</option>
+      <option value="sd">Sindhi</option>
+      <option value="ur">Urdu</option>
+      <option value="ne">Nepali</option>
+    </select>
 
-{% block content %}
-<div class="container"
-    style="background-color: rgba(57, 118, 175, 0.8); padding: 40px; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2); text-align: center; margin-top: 200px;">
-    <h1 style="font-size: 3rem; margin-bottom: 30px; color: #333;">Translate Voice to Text</h1>
-    {% if translated_text %}
-    <div class="review" style="margin-top: 30px; font-size: 1.2rem; color: #180e0e;">
-        <p style="color: wheat;">Translated text is: {{translated_text}}</p>
-        <p style="color: wheat;">Most similar review: {{most_similar_review}}</p>
+    <input type="hidden" name="transcript" id="transcript" />
+
+    <div>
+      <button type="button" id="talkButton">
+        <i class="fas fa-microphone"></i> Start Recording
+      </button>
+
+      <button type="button" id="stopButton" disabled>
+        <i class="fas fa-stop"></i> Stop
+      </button>
     </div>
-    <audio controls style="width: 100%; border-radius: 5px;">
-        <source src="/static/saves_audio/output.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
-    </audio>
-    {% endif %}
-    <form id="voiceForm" action="{{url_for('voice')}}" method="post" enctype="application/x-www-form-urlencoded"
-        style="display: flex; justify-content: center; align-items: center; margin-bottom: 30px;">
-        <select name="language" required id="select"
-            style="font-size: 1.5rem; padding: 10px; margin-right: 20px; border-radius: 5px; border: none; box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);">
-            <option value="">Select Language</option>
-            <option value="hi">Hindi</option>
-            <option value="bn">Bengali</option>
-            <option value="ta">Tamil</option>
-            <option value="te">Telugu</option>
-            <option value="kn">Kannada</option>
-            <option value="ml">Malayalam</option>
-            <option value="gu">Gujarati</option>
-            <option value="mr">Marathi</option>
-            <option value="or">Odia</option>
-            <option value="pa">Punjabi</option>
-            <option value="as">Assamese</option>
-            <option value="sd">Sindhi</option>
-            <option value="ur">Urdu</option>
-            <option value="ne">Nepali</option>
-        </select>
+  </form>
 
-        <button type="button" id="talkButton"
-            style="font-size: 1.5rem; padding: 10px 20px; border-radius: 5px; background-color: #4CAF50; color: white; border: none; cursor: pointer; transition: all 0.3s ease;">
-            <i class="fas fa-microphone"></i>
-        </button>
-        <form id="voiceForm" action="{{url_for('voice')}}" method="post" enctype="application/x-www-form-urlencoded">
-        <button type="button" id="stopButton"
-            style="font-size: 1.5rem; margin-left: 10px; padding: 10px 20px; border-radius: 5px; background-color: #4CAF50; color: white; border: none; cursor: pointer; transition: all 0.3s ease;">
-            <!-- <i class="fas fa-microphone"></i> --> stop
-        </button></form>
-    </form>
+  <p id="status">Select a language and click Start Recording.</p>
+
+  {% if error %}
+  <div class="review">{{ error }}</div>
+  {% endif %} {% if translated_text %}
+  <div class="review">
+    <h3>Your spoken words:</h3>
+    <p>{{ my_text }}</p>
+
+    <h3>Translated text in English:</h3>
+    <p>{{ translated_text }}</p>
+
+    <h3>Most similar review:</h3>
+    <p>{{ most_similar_review }}</p>
+  </div>
+  {% endif %} {% if audio_ready %}
+  <audio controls style="width: 100%; margin-top: 20px">
+    <source
+      src="{{ url_for('static', filename='saves_audio/output.mp3') }}"
+      type="audio/mpeg"
+    />
+    Your browser does not support audio playback.
+  </audio>
+  {% endif %}
 </div>
 
 <script>
-    
-    document.getElementById('talkButton').addEventListener('click', function () {
-        alert('Talk now');
-        setTimeout(function () {
-            document.getElementById('voiceForm').submit();
-        }, 500); // Adjust the delay as needed
-    });
-    document.getElementById('stopButton').addEventListener('click', function () {
-        alert('Stopping... please keep quite for a second data  is pre-processing');
-        setTimeout(function () {
-            // document.getElementById('voiceForm').submit();
-        }, 500); // Adjust the delay as needed
-    });
+  const talkButton = document.getElementById("talkButton");
+  const stopButton = document.getElementById("stopButton");
+  const languageSelect = document.getElementById("language");
+  const transcriptInput = document.getElementById("transcript");
+  const voiceForm = document.getElementById("voiceForm");
+  const statusText = document.getElementById("status");
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  let recognition;
+  let finalTranscript = "";
+
+  const languageCodes = {
+    hi: "hi-IN",
+    bn: "bn-IN",
+    ta: "ta-IN",
+    te: "te-IN",
+    kn: "kn-IN",
+    ml: "ml-IN",
+    gu: "gu-IN",
+    mr: "mr-IN",
+    or: "or-IN",
+    pa: "pa-IN",
+    as: "as-IN",
+    sd: "sd-IN",
+    ur: "ur-PK",
+    ne: "ne-NP",
+  };
+
+  if (!SpeechRecognition) {
+    talkButton.disabled = true;
+    statusText.textContent =
+      "Speech recognition is not supported in this browser. Please try Google Chrome.";
+  }
+
+  talkButton.addEventListener("click", function () {
+    if (!SpeechRecognition) return;
+
+    if (!languageSelect.value) {
+      alert("Please select a language first.");
+      return;
+    }
+
+    finalTranscript = "";
+    transcriptInput.value = "";
+
+    recognition = new SpeechRecognition();
+    recognition.lang = languageCodes[languageSelect.value];
+    recognition.continuous = true;
+    recognition.interimResults = false;
+
+    recognition.onstart = function () {
+      statusText.textContent = "Listening... Speak now.";
+      talkButton.disabled = true;
+      stopButton.disabled = false;
+    };
+
+    recognition.onresult = function (event) {
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        if (event.results[i].isFinal) {
+          finalTranscript += event.results[i][0].transcript + " ";
+        }
+      }
+
+      transcriptInput.value = finalTranscript.trim();
+    };
+
+    recognition.onerror = function (event) {
+      statusText.textContent =
+        "Microphone or speech recognition error: " + event.error;
+    };
+
+    recognition.onend = function () {
+      talkButton.disabled = false;
+      stopButton.disabled = true;
+
+      if (transcriptInput.value.trim()) {
+        statusText.textContent = "Speech captured. Processing your request...";
+        voiceForm.submit();
+      } else {
+        statusText.textContent =
+          "No speech detected. Please try recording again.";
+      }
+    };
+
+    try {
+      recognition.start();
+    } catch (error) {
+      statusText.textContent = "Could not start recording. Please try again.";
+      talkButton.disabled = false;
+      stopButton.disabled = true;
+    }
+  });
+
+  stopButton.addEventListener("click", function () {
+    if (recognition) {
+      statusText.textContent = "Stopping recording...";
+      recognition.stop();
+    }
+  });
 </script>
 {% endblock %}
