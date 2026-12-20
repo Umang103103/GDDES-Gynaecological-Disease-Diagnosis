@@ -34,20 +34,37 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "development-only-key")
 
 # Railway MySQL database connection
-def get_db_connection():
-    database_url = os.environ.get("MYSQL_URL")
 
-    if not database_url:
-        raise RuntimeError("MYSQL_URL is missing")
+def get_db_connection():
+    host = os.environ.get("MYSQLHOST")
+    user = os.environ.get("MYSQLUSER")
+    password = os.environ.get("MYSQLPASSWORD")
+    port = os.environ.get("MYSQLPORT")
+    database = os.environ.get("MYSQLDATABASE")
+
+    required = {
+        "MYSQLHOST": host,
+        "MYSQLUSER": user,
+        "MYSQLPASSWORD": password,
+        "MYSQLPORT": port,
+        "MYSQLDATABASE": database
+    }
+
+    missing = [key for key, value in required.items() if not value]
+
+    if missing:
+        raise RuntimeError(
+            "Missing database variables: " + ", ".join(missing)
+        )
 
     return mysql.connector.connect(
-        option_files=None,
-        host=os.environ.get("MYSQLHOST"),
-        user=os.environ.get("MYSQLUSER"),
-        password=os.environ.get("MYSQLPASSWORD"),
-        port=int(os.environ.get("MYSQLPORT")),
-        database=os.environ.get("MYSQLDATABASE")
+        host=host,
+        user=user,
+        password=password,
+        port=int(port),
+        database=database
     )
+
 
 def init_db():
     connection = get_db_connection()
