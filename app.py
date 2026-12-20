@@ -35,14 +35,40 @@ app.secret_key = os.environ.get("SECRET_KEY", "development-only-key")
 
 # Railway MySQL database connection
 def get_db_connection():
-    return mysql.connector.connect(
-        host=os.environ.get("MYSQLHOST", "localhost"),
-        user=os.environ.get("MYSQLUSER", "root"),
-        password=os.environ.get("MYSQLPASSWORD", ""),
-        port=int(os.environ.get("MYSQLPORT", 3306)),
-        database=os.environ.get("MYSQLDATABASE", "db_name")
-    )
+    host = os.environ.get("MYSQLHOST")
+    user = os.environ.get("MYSQLUSER")
+    password = os.environ.get("MYSQLPASSWORD")
+    port = os.environ.get("MYSQLPORT")
+    database = os.environ.get("MYSQLDATABASE")
 
+    print("MYSQLHOST configured:", bool(host))
+    print("MYSQLUSER configured:", bool(user))
+    print("MYSQLPASSWORD configured:", bool(password))
+    print("MYSQLPORT configured:", bool(port))
+    print("MYSQLDATABASE configured:", bool(database))
+
+    required = {
+        "MYSQLHOST": host,
+        "MYSQLUSER": user,
+        "MYSQLPASSWORD": password,
+        "MYSQLPORT": port,
+        "MYSQLDATABASE": database
+    }
+
+    missing = [key for key, value in required.items() if not value]
+
+    if missing:
+        raise RuntimeError(
+            "Missing Railway database variables: " + ", ".join(missing)
+        )
+
+    return mysql.connector.connect(
+        host=host,
+        user=user,
+        password=password,
+        port=int(port),
+        database=database
+    )
 
 
 def init_db():
