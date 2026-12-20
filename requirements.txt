@@ -1,0 +1,13 @@
+
+Flask
+gunicorn
+mysql-connector-python
+pandas
+joblib
+scikit-learn==1.5.1
+nltk
+matplotlib
+wordcloud
+SpeechRecognition
+googletrans==4.0.0rc1
+gTTS
