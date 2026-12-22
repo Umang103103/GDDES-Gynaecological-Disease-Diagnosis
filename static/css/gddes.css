@@ -1,21 +1,28 @@
-/* ========================================
-   GDDES - Healthcare Design System
-======================================== */
+/* =====================================================
+   GDDES - HEALTHCARE DESIGN SYSTEM
+===================================================== */
+
+/* 1. DESIGN VARIABLES
+===================================================== */
 
 :root {
   --gddes-primary: #0f766e;
   --gddes-primary-dark: #115e59;
   --gddes-secondary: #16324f;
+
   --gddes-background: #f8fafc;
   --gddes-white: #ffffff;
+
   --gddes-text: #1e293b;
   --gddes-muted: #64748b;
   --gddes-border: #e2e8f0;
+
   --gddes-radius: 14px;
   --gddes-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
 }
 
-/* Base styles */
+/* 2. GLOBAL STYLES
+===================================================== */
 
 body {
   font-family: "Inter", sans-serif;
@@ -32,52 +39,87 @@ a {
   text-decoration: none;
 }
 
-/* Navigation */
+/* 3. NAVIGATION BAR
+===================================================== */
 
 .gddes-navbar {
+  min-height: 80px;
+  padding: 12px 0;
   background: var(--gddes-white);
   border-bottom: 1px solid var(--gddes-border);
   box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
 
+/* Brand */
+
 .gddes-navbar .navbar-brand {
-  color: var(--gddes-secondary);
-  font-weight: 700;
-  font-size: 19px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   max-width: 360px;
   white-space: normal;
+  line-height: 1.3;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--gddes-secondary);
 }
 
-.gddes-navbar .navbar-brand span {
-  color: var(--gddes-primary);
+.gddes-navbar .brand-name {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #141619;
+}
+
+.gddes-navbar .brand-subtitle {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: #141619;
+}
+
+/* Navigation links */
+
+.gddes-navbar .navbar-nav {
+  gap: 8px;
 }
 
 .gddes-navbar .nav-link {
+  padding: 10px 14px !important;
+  border-radius: 8px;
   color: var(--gddes-text);
   font-size: 14px;
   font-weight: 500;
-  padding: 10px 14px !important;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .gddes-navbar .nav-link:hover,
 .gddes-navbar .nav-link.active {
+  background-color: #e6f4f1;
   color: var(--gddes-primary);
 }
 
-/* Buttons */
+/* 4. BUTTONS
+===================================================== */
 
 .gddes-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+
   min-height: 46px;
   padding: 12px 24px;
+
+  border: 1px solid var(--gddes-primary);
   border-radius: 9px;
+
   background: var(--gddes-primary);
   color: var(--gddes-white);
+
   font-weight: 600;
-  border: 1px solid var(--gddes-primary);
   transition: 0.25s ease;
 }
 
@@ -86,9 +128,222 @@ a {
   color: var(--gddes-white);
 }
 
-/* Responsive adjustments */
+.gddes-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 46px;
+  padding: 12px 24px;
+
+  border: 1px solid var(--gddes-border);
+  border-radius: 9px;
+
+  color: var(--gddes-secondary);
+  font-weight: 600;
+
+  transition: 0.25s ease;
+}
+
+.gddes-secondary-btn:hover {
+  background: var(--gddes-white);
+  color: var(--gddes-primary);
+  border-color: var(--gddes-primary);
+}
+
+/* 5. HOMEPAGE HERO SECTION
+===================================================== */
+
+.gddes-hero {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-height: calc(100vh - 90px);
+  margin-top: 90px;
+  padding: 60px 0;
+
+  background:
+    linear-gradient(90deg, rgba(10, 35, 55, 0.88), rgba(10, 35, 55, 0.65)),
+    url("/static/imgs/Surgeon.jpg") center / cover no-repeat;
+
+  color: var(--gddes-white);
+}
+
+.gddes-hero-row {
+  min-height: 500px;
+}
+
+/* Hero content */
+
+.gddes-hero-content {
+  max-width: 650px;
+}
+
+.gddes-hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 9px 16px;
+  margin-bottom: 25px;
+
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.15);
+
+  color: var(--gddes-white);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gddes-hero-content h1 {
+  margin-bottom: 25px;
+
+  color: var(--gddes-white);
+  font-size: clamp(38px, 4.2vw, 54px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.gddes-hero-content h1 span {
+  display: block;
+  color: #8ce4d7;
+}
+
+.gddes-hero-content > p {
+  max-width: 570px;
+  margin-bottom: 30px;
+
+  color: #f1f5f9;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Hero buttons */
+
+.gddes-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* Medical disclaimer */
+
+.gddes-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 30px;
+
+  color: #f1f5f9;
+  font-size: 13px;
+}
+
+.gddes-hero-note i {
+  color: #8ce4d7;
+  font-size: 18px;
+}
+
+/* 6. HERO VISUAL CARD
+===================================================== */
+
+.gddes-hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 360px;
+  padding: 45px;
+
+  border: 1px solid var(--gddes-border);
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--gddes-shadow);
+
+  text-align: center;
+}
+
+.gddes-hero-visual h3 {
+  color: var(--gddes-secondary);
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.gddes-hero-visual p {
+  max-width: 300px;
+
+  color: var(--gddes-muted);
+  line-height: 1.7;
+}
+
+/* Circular healthcare image */
+
+.gddes-hero-image {
+  width: 180px;
+  height: 180px;
+
+  margin-bottom: 25px;
+
+  overflow: hidden;
+  border: 6px solid #e0f2f1;
+  border-radius: 50%;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.gddes-hero-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 7. VOICE PAGE - LANGUAGE SELECTOR
+===================================================== */
+
+.gddes-language-select {
+  width: 100%;
+  max-width: 400px;
+
+  padding: 10px;
+
+  border: 1px solid var(--gddes-border);
+  border-radius: 5px;
+
+  background-color: var(--gddes-white);
+  color: var(--gddes-text);
+
+  font-size: 1.2rem;
+}
+
+.gddes-language-select:focus {
+  outline: none;
+  border-color: var(--gddes-primary);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+/* 8. VOICE PAGE - AUDIO PLAYER
+===================================================== */
+
+.gddes-audio-player {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* 9. TABLET RESPONSIVENESS
+===================================================== */
 
 @media (max-width: 991px) {
+  /* Navigation */
+
   .gddes-navbar .navbar-collapse {
     padding: 16px 0;
   }
@@ -100,15 +355,73 @@ a {
   .gddes-navbar .nav-link {
     padding: 12px 0 !important;
   }
+
+  /* Hero */
+
+  .gddes-hero {
+    padding: 65px 0;
+  }
+
+  .gddes-hero-visual {
+    margin-top: 40px;
+  }
 }
 
+/* 10. MOBILE RESPONSIVENESS
+===================================================== */
+
 @media (max-width: 575px) {
+  /* Navigation */
+
   .gddes-navbar .navbar-brand {
-    font-size: 15px;
     max-width: 240px;
+    font-size: 15px;
   }
+
+  .gddes-navbar .brand-name {
+    font-size: 19px;
+  }
+
+  .gddes-navbar .brand-subtitle {
+    font-size: 9px;
+  }
+
+  /* Buttons */
 
   .gddes-btn {
     width: 100%;
+  }
+
+  .gddes-secondary-btn {
+    width: 100%;
+  }
+
+  /* Hero */
+
+  .gddes-hero {
+    padding: 45px 0;
+  }
+
+  .gddes-hero-content h1 {
+    font-size: 36px;
+  }
+
+  .gddes-hero-content > p {
+    font-size: 15px;
+  }
+
+  .gddes-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gddes-hero-visual {
+    min-height: 300px;
+    padding: 30px 20px;
+  }
+
+  .gddes-hero-image {
+    width: 145px;
+    height: 145px;
   }
 }
