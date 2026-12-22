@@ -683,3 +683,233 @@ a {
     width: 100%;
   }
 }
+
+/* =====================================================
+   12. MODEL TRAINING PAGE
+===================================================== */
+
+.model-section {
+  min-height: calc(100vh - 80px);
+  padding: 65px 0 75px;
+  margin-top: 80px;
+  background:
+    linear-gradient(90deg, rgba(10, 35, 55, 0.82), rgba(10, 35, 55, 0.68)),
+    url("/static/imgs/Surgeon.jpg") center / cover no-repeat;
+
+  background-attachment: fixed;
+}
+
+.model-heading {
+  max-width: 700px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.model-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  margin-bottom: 15px;
+  border-radius: 30px;
+  background: #e6f4f1;
+  color: var(--gddes-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.model-heading h1 {
+  margin-bottom: 12px;
+  color: var(--gddes-secondary);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+}
+
+.model-description {
+  color: var(--gddes-muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.model-card {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 40px;
+  border: 1px solid var(--gddes-border);
+  border-radius: 18px;
+  background: var(--gddes-white);
+  box-shadow: var(--gddes-shadow);
+  text-align: center;
+}
+
+.model-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  border-radius: 17px;
+  background: #e6f4f1;
+  color: var(--gddes-primary);
+  font-size: 29px;
+}
+
+.model-card h2 {
+  margin-bottom: 10px;
+  color: var(--gddes-secondary);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.model-card-description {
+  max-width: 450px;
+  margin: 0 auto 30px;
+  color: var(--gddes-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.model-form-group {
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.model-form-group label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--gddes-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.model-select {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1px solid var(--gddes-border);
+  border-radius: 8px;
+  background: var(--gddes-white);
+  color: var(--gddes-text);
+  font-size: 14px;
+}
+
+.model-select:focus {
+  outline: none;
+  border-color: var(--gddes-primary);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.model-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 9px;
+  background: var(--gddes-primary);
+  color: var(--gddes-white);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.model-submit:hover {
+  background: var(--gddes-primary-dark);
+  transform: translateY(-2px);
+}
+
+.model-message,
+.model-prediction-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 17px;
+  margin-bottom: 25px;
+  border: 1px solid #a7d9c5;
+  border-radius: 9px;
+  background: #effaf4;
+  color: #166534;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.model-message i,
+.model-prediction-result i {
+  margin-top: 2px;
+  font-size: 18px;
+}
+
+.model-prediction-result {
+  margin-top: 25px;
+  margin-bottom: 0;
+}
+
+.model-information {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 650px;
+  padding: 18px 20px;
+  margin: 22px auto 0;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.model-information > i {
+  margin-top: 2px;
+  color: #2563eb;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.model-information strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--gddes-secondary);
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 767px) {
+  .model-section {
+    padding: 45px 0 55px;
+  }
+
+  .model-section {
+    background-attachment: scroll;
+  }
+
+  .model-card {
+    padding: 30px 22px;
+  }
+}
+
+@media (max-width: 575px) {
+  .model-heading h1 {
+    font-size: 32px;
+  }
+
+  .model-description {
+    font-size: 14px;
+  }
+
+  .model-card {
+    padding: 25px 18px;
+  }
+
+  .model-card h2 {
+    font-size: 21px;
+  }
+}

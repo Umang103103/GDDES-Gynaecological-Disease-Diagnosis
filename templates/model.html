@@ -1,121 +1,105 @@
-{% extends 'index.html' %}
-
-{% block extra_styles %}
-
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <title>Gynaecological Disease Diagnosis Expert System Using Machin Learning Techniques</title>
-
-    <!-- Bootstrap core CSS -->
-    <link href="/static/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-
-    <!-- Additional CSS Files -->
-    <link rel="stylesheet" href="/static/css/fontawesome.css">
-    <link rel="stylesheet" href="/static/css/templatemo-tale-seo-agency.css">
-    <link rel="stylesheet" href="/static/css/owl.css">
-    <link rel="stylesheet" href="/static/css/animate.css">
-    <link rel="stylesheet"href="https://unpkg.com/swiper@7/swiper-bundle.min.css"/>
-    <style>
-        body{
-            background-image: url("/static/imgs/Surgeon.jpg");
-        }
-    </style>
-{% endblock %}
-
-
-  <!-- ***** Preloader End ***** -->
-
-  <!-- ***** Pre-Header Area Start ***** -->
- 
-  <!-- ***** Pre-Header Area End ***** -->
-
-  <!-- ***** Header Area Start ***** -->
-  {% block navbar %}
-  <li class="nav-item">
-      <a class="nav-link" href="{{url_for('home')}}">Home</a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link active" href="{{url_for('model')}}">Model</a>
+{% extends 'index.html' %} {% block navbar %}
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('home') }}">Home</a>
 </li>
-  <li class="nav-item">
-      <a class="nav-link" href="{{url_for('prediction')}}">Prediction</a>
-  </li>
-  <li class="nav-item">
-      <a class="nav-link" href="{{url_for('voice')}}">Voice</a>
-  </li>
-  <li class="nav-item">
-      <a class="nav-link" href="{{url_for('index')}}">Logout</a>
-  </li>
-  {% endblock %}
-  <!-- ***** Header Area End ***** -->
+<li class="nav-item">
+  <a class="nav-link active" href="{{ url_for('model') }}">Model</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('prediction') }}">Prediction</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('voice') }}">Voice</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('index') }}">Logout</a>
+</li>
+{% endblock %} {% block content %}
+<section class="model-section">
+  <div class="container">
+    <div class="model-heading">
+      <span class="model-eyebrow">
+        <i class="bi bi-cpu"></i>
+        GDDES Machine Learning
+      </span>
 
-  {% block content %}
-  <div class="page-heading">
-    <div class="container">
-        <div style="margin-top: -50px; background-color: rgba(0, 0, 0, 0.288);" class="row">
-          <form action="{{url_for('model')}}" method="post" enctype="multipart/form-data">
-              <center>
-                  <div class="col-lg-7 align-self-center">
-                      <div class="caption  header-text"><br><br>
-                          <!-- <div class="line-dec"></div> -->
-                          <h4>MODEL TRANING</h4>
+      <h1>Model Training</h1>
 
-                          {% if msg %}
-                            <h5 style="color: rgb(234, 243, 234);">{{msg}}</h5>
-                          {% endif %}
-                      </div>
-                  </div>
-  
-                  <div style="margin-top: 30px;" class="col-12">
-                        <div class="main-button">
-                            <select class="form-select" name="algo" style="width: 430px;">
-                                <option hidden>Select an Algorithm</option>
-                                <option value="1">DecisionTree Classifier</option>
-                                <option value="2">RandomForestClassifier</option>
-                                <option value="3">Support Vector Machine(SVM)</option>
-                                <option value="4">KNeighborsClassifier</option>
-                                <option value="5">GradientBoostingClassifier</option>
-                            </select>
-                        </div>
-                    </div>
-  
-                  <div  style="margin-top: 30px;" class="col-12">
-                      <div class="main-button">
-                          <button class="btn btn-success" type="submit" style="width: 430px;"><center>submit</center></button><br><br><br><br>
-                      </div>
-                  </div>
+      <div class="model-description">
+        Select a machine-learning algorithm to train the GDDES prediction model.
+      </div>
+    </div>
 
-                  {% if path %}
-                    <div class="col-12">
-                      <h2>Prediction : {{prediction}}</h2><br>
-                      <div class="main-button">
-                        <!-- <img src="/{{path}}" height="300px" width="600px"><br><br><br><br> -->
-                      </div>
-                    </div>
-                  {% endif %}
-              </center>
-          </form>
+    <div class="model-card">
+      <div class="model-card-icon">
+        <i class="bi bi-diagram-3"></i>
+      </div>
+
+      <h2>Choose Your Algorithm</h2>
+
+      <div class="model-card-description">
+        Select one of the available classification algorithms to proceed with
+        model training.
+      </div>
+
+      {% if msg %}
+      <div class="model-message" role="status">
+        <i class="bi bi-check-circle-fill"></i>
+        {{ msg }}
+      </div>
+      {% endif %}
+
+      <form
+        action="{{ url_for('model') }}"
+        method="post"
+        enctype="multipart/form-data"
+      >
+        <div class="model-form-group">
+          <label for="algo">Machine Learning Algorithm</label>
+
+          <select class="model-select" id="algo" name="algo" required>
+            <option value="" selected disabled>Select an Algorithm</option>
+            <option value="1">Decision Tree Classifier</option>
+            <option value="2">Random Forest Classifier</option>
+            <option value="3">Support Vector Machine (SVM)</option>
+            <option value="4">K-Nearest Neighbors (KNN)</option>
+            <option value="5">Gradient Boosting Classifier</option>
+          </select>
         </div>
+
+        <button type="submit" class="model-submit">
+          Train Model
+          <i class="bi bi-arrow-right"></i>
+        </button>
+      </form>
+
+      {% if path %}
+      <div class="model-prediction-result">
+        <i class="bi bi-check-circle-fill"></i>
+        <div>
+          <strong>Model Training Result</strong>
+          <div>Prediction: {{ prediction }}</div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="model-information">
+      <i class="bi bi-info-circle"></i>
+      <div>
+        <strong>About Model Training</strong>
+        <div>
+          GDDES uses machine-learning classification algorithms to support its
+          preliminary symptom-based prediction process. The selected algorithm
+          is used by the application's existing training functionality.
+        </div>
+      </div>
     </div>
   </div>
-  {% endblock %}
+</section>
 
-  {% if message %}
-    <script>
-        alert("{{message}}")
-    </script>
-  {% endif %}
-
-
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
-
-  <script src="/static/js/isotope.min.js"></script>
-  <script src="/static/js/owl-carousel.js"></script>
-  <script src="/static/js/tabs.js"></script>
-  <script src="/static/js/popup.js"></script>
-  <script src="/static/js/custom.js"></script>
-
-  </body>
-</html>
+{% if message %}
+<script>
+  alert({{ message | tojson }});
+</script>
+{% endif %} {% endblock %}
