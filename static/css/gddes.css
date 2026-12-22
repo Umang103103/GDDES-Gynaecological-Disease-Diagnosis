@@ -1,0 +1,114 @@
+/* ========================================
+   GDDES - Healthcare Design System
+======================================== */
+
+:root {
+  --gddes-primary: #0f766e;
+  --gddes-primary-dark: #115e59;
+  --gddes-secondary: #16324f;
+  --gddes-background: #f8fafc;
+  --gddes-white: #ffffff;
+  --gddes-text: #1e293b;
+  --gddes-muted: #64748b;
+  --gddes-border: #e2e8f0;
+  --gddes-radius: 14px;
+  --gddes-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+/* Base styles */
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--gddes-background);
+  color: var(--gddes-text);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Navigation */
+
+.gddes-navbar {
+  background: var(--gddes-white);
+  border-bottom: 1px solid var(--gddes-border);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+.gddes-navbar .navbar-brand {
+  color: var(--gddes-secondary);
+  font-weight: 700;
+  font-size: 19px;
+  max-width: 360px;
+  white-space: normal;
+}
+
+.gddes-navbar .navbar-brand span {
+  color: var(--gddes-primary);
+}
+
+.gddes-navbar .nav-link {
+  color: var(--gddes-text);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 14px !important;
+}
+
+.gddes-navbar .nav-link:hover,
+.gddes-navbar .nav-link.active {
+  color: var(--gddes-primary);
+}
+
+/* Buttons */
+
+.gddes-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 24px;
+  border-radius: 9px;
+  background: var(--gddes-primary);
+  color: var(--gddes-white);
+  font-weight: 600;
+  border: 1px solid var(--gddes-primary);
+  transition: 0.25s ease;
+}
+
+.gddes-btn:hover {
+  background: var(--gddes-primary-dark);
+  color: var(--gddes-white);
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 991px) {
+  .gddes-navbar .navbar-collapse {
+    padding: 16px 0;
+  }
+
+  .gddes-navbar .navbar-nav {
+    align-items: stretch;
+  }
+
+  .gddes-navbar .nav-link {
+    padding: 12px 0 !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .gddes-navbar .navbar-brand {
+    font-size: 15px;
+    max-width: 240px;
+  }
+
+  .gddes-btn {
+    width: 100%;
+  }
+}
