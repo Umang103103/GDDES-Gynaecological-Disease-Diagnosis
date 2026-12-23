@@ -148,11 +148,11 @@ https://www.tooplate.com/view/2127-little-fashion
           </div>
         </div>
       </section>
-      {% endblock %}
-
+      {% endblock %} {% if message %}
       <script>
-        alert("{{message}}");
+        alert({{ message | tojson }});
       </script>
+      {% endif %}
 
       <!-- JAVASCRIPT FILES -->
       <script src="/static/js/jquery.min.js"></script>
