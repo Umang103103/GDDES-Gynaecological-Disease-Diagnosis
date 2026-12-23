@@ -1,96 +1,277 @@
-{% extends 'index.html' %}
-
-{% block extra_styles %}
+{% extends 'index.html' %} {% block extra_styles %}
 <style>
-    /* Center the form wrapper in the column */
-.form-wrapper {
+  /* =====================================
+   REGISTER PAGE
+===================================== */
+
+  html,
+  body {
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background:
+      linear-gradient(rgba(10, 30, 48, 0.5), rgba(10, 30, 48, 0.5)),
+      url("/static/imgs/Surgeon.jpg") center center / cover fixed no-repeat;
+  }
+
+  main {
+    min-height: 100vh;
+    background: transparent;
+  }
+
+  .register-section {
+    position: relative;
+    min-height: calc(100vh - 80px);
     display: flex;
+    align-items: center;
     justify-content: center;
-}
+    padding: 55px 0;
+    background: transparent;
+  }
 
-/* Center the form elements and ensure full width */
-.contact-form {
+  .register-card {
     width: 100%;
-    max-width: 500px; /* Optional: limits the width of the form */
-}
+    max-width: 520px;
+    margin: auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+    margin-top: 5rem;
+  }
 
-/* Center the submit button */
-.btn-primary {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 10px 20px;
-    font-size: 1rem;
-    background-color: #007bff;
-    color: white;
+  .register-heading {
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .register-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    margin-bottom: 17px;
+    border-radius: 30px;
+    background: #e6f4f1;
+    color: #0f766e;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .register-heading h1 {
+    margin-bottom: 12px;
+    color: #16324f;
+    font-size: 34px;
+    font-weight: 800;
+  }
+
+  .register-heading h1 span {
+    color: #0f766e;
+  }
+
+  .register-heading div:last-child {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Form fields */
+
+  .register-form .form-floating {
+    margin-bottom: 18px;
+  }
+
+  .register-form .form-control {
+    height: 58px;
+    border: 1px solid #dbe3eb;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #16324f;
+    font-size: 14px;
+    box-shadow: none;
+  }
+
+  .register-form .form-control:focus {
+    border-color: #0f766e;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+  }
+
+  .register-form .form-floating label {
+    color: #64748b;
+    font-size: 14px;
+  }
+
+  /* Submit button */
+
+  .register-submit {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 8px;
     border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
+    border-radius: 9px;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+  }
 
-.btn-primary:hover {
-    background-color: #0056b3;
-}
+  .register-submit:hover {
+    background: #115e59;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
 
-body{
-    background-image: url("/static/imgs/Surgeon.jpg");
-}
+  /* Mobile */
 
+  @media (max-width: 575px) {
+    .register-section {
+      min-height: calc(100vh - 75px);
+      padding: 35px 15px;
+      background-position: center;
+      background-size: cover;
+    }
+
+    .register-card {
+      padding: 28px 20px;
+      border-radius: 16px;
+    }
+
+    @media (max-width: 575px) {
+      body {
+        background-attachment: scroll;
+        background-position: center top;
+      }
+
+      .register-section {
+        min-height: calc(100vh - 75px);
+        padding: 25px 15px 35px;
+        align-items: flex-start;
+      }
+
+      .register-heading {
+        margin-bottom: 22px;
+      }
+
+      .register-label {
+        margin-bottom: 14px;
+      }
+
+      .register-heading h1 {
+        font-size: 29px;
+      }
+
+      .register-form .form-control {
+        height: 55px;
+      }
+    }
+    body {
+      background-attachment: scroll;
+    }
+
+    .register-section {
+      min-height: calc(100vh - 75px);
+      padding: 85px 15px;
+    }
+  }
 </style>
-{% endblock %}
+{% endblock %} {% block navbar %}
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('about') }}">About</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link active" href="{{ url_for('register') }}">Register</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+</li>
+{% endblock %} {% block content %}
 
-{% block navbar %}
-    <li class="nav-item">
-        <a class="nav-link" href="{{url_for('index')}}">Home</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{{url_for('about')}}">About</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link active" href="{{url_for('register')}}">Register</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{{url_for('login')}}">Login</a>
-    </li>
-{% endblock %}
-
-{% block content %}
-<section class="contact section-padding">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-6 col-12">
-                <h2 class="mb-4 text-center">Let's <span>begin</span></h2>
-
-                <div class="form-wrapper">
-                    <form action="{{url_for('register')}}" class="contact-form" role="form" method="post">
-                        <div class="form-floating mb-3">
-                            <input type="text" name="name" id="name" class="form-control" placeholder="Full name" required>
-                            <label for="name">Full name</label>
-                        </div>
-
-                        <div class="form-floating mb-3">
-                            <input type="email" name="email" id="email" pattern="[^ @]*@[^ @]*" class="form-control" placeholder="Email address" required>
-                            <label for="email">Email address</label>
-                        </div>
-
-                        <div class="form-floating mb-3">
-                            <input type="password" name="password" id="password" class="form-control" placeholder="Password" required>
-                            <label for="password">Password</label>
-                        </div>
-
-                        <div class="form-floating mb-4">
-                            <input type="password" name="c_password" id="c_password" class="form-control" placeholder="Confirm Password" required>
-                            <label for="c_password">Confirm Password</label>
-                        </div>
-
-                        <div class="text-center">
-                            <button type="submit" class="btn btn-primary">Submit</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
+<section class="register-section">
+  <div class="container">
+    <div class="register-card">
+      <div class="register-heading">
+        <div class="register-label">
+          <i class="bi bi-person-plus"></i>
+          Create Your Account
         </div>
+
+        <h1>Let's <span>Begin</span></h1>
+
+        <div>Register to access the GDDES healthcare support system.</div>
+      </div>
+
+      <form
+        action="{{ url_for('register') }}"
+        class="register-form"
+        role="form"
+        method="post"
+      >
+        <div class="form-floating">
+          <input
+            type="text"
+            name="name"
+            id="name"
+            class="form-control"
+            placeholder="Full name"
+            required
+          />
+          <label for="name">Full name</label>
+        </div>
+
+        <div class="form-floating">
+          <input
+            type="email"
+            name="email"
+            id="email"
+            pattern="[^ @]*@[^ @]*"
+            class="form-control"
+            placeholder="Email address"
+            required
+          />
+          <label for="email">Email address</label>
+        </div>
+
+        <div class="form-floating">
+          <input
+            type="password"
+            name="password"
+            id="password"
+            class="form-control"
+            placeholder="Password"
+            required
+          />
+          <label for="password">Password</label>
+        </div>
+
+        <div class="form-floating">
+          <input
+            type="password"
+            name="c_password"
+            id="c_password"
+            class="form-control"
+            placeholder="Confirm Password"
+            required
+          />
+          <label for="c_password">Confirm Password</label>
+        </div>
+
+        <button type="submit" class="register-submit">
+          Create Account
+          <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+      </form>
     </div>
+  </div>
 </section>
 
 {% endblock %}
