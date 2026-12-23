@@ -265,7 +265,7 @@ a {
   align-items: center;
 
   min-height: calc(100vh - 80px);
-  margin-top: 56px;
+  margin-top: 0px;
   padding: 60px 0;
 
   background:
@@ -283,6 +283,7 @@ a {
 
 .gddes-hero-content {
   max-width: 650px;
+  padding-top: 25px;
 }
 
 .gddes-hero-label {
@@ -308,6 +309,7 @@ a {
   font-size: clamp(38px, 4.2vw, 54px);
   font-weight: 800;
   line-height: 1.2;
+  font-size: 33px;
 }
 
 .gddes-hero-content h1 span {
@@ -502,7 +504,7 @@ a {
   /* Hero */
 
   .gddes-hero {
-    padding: 45px 0;
+    padding: 70px 0;
   }
 
   .gddes-hero-content h1 {
@@ -526,6 +528,33 @@ a {
   .gddes-hero-image {
     width: 145px;
     height: 145px;
+  }
+
+  /* Compact healthcare card on mobile */
+
+  .gddes-hero-visual {
+    min-height: auto;
+    padding: 22px 15px;
+    margin-top: 25px;
+    border-radius: 18px;
+  }
+
+  .gddes-hero-image {
+    width: 105px;
+    height: 105px;
+    margin-bottom: 15px;
+    border-width: 4px;
+  }
+
+  .gddes-hero-visual h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .gddes-hero-visual p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 0;
   }
 }
 
