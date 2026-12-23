@@ -1,48 +1,75 @@
-{% extends 'index.html' %}
+```html {% extends 'index.html' %} {% block extra_styles %} {% endblock %} {%
+block navbar %}
+<li class="nav-item">
+  <a class="nav-link active" href="{{ url_for('home') }}">Home</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('model') }}">Model</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('prediction') }}">Prediction</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('voice') }}">Voice</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('index') }}">Logout</a>
+</li>
+{% endblock %} {% block content %}
+<section class="gddes-hero">
+  <div class="container">
+    <div class="row align-items-center gddes-hero-row">
+      <div class="col-lg-7 col-md-12 order-2 order-lg-1">
+        <div class="gddes-hero-content">
+          <span class="gddes-hero-label">
+            <i class="bi bi-heart-pulse"></i>
+            Healthcare Support System
+          </span>
 
-{% block extra_styles %}
-<style>
-    body {
-        background-image: url('/static/imgs/Surgeon.jpg');
-        background-size: cover; /* Cover the entire page */
-        background-position: center; /* Center the image */
-        background-repeat: no-repeat; /* Prevent repeating */
-    }
-</style>
-{% endblock %}
+          <h1>
+            Your Health Matters.
+            <span>Understand Your Symptoms.</span>
+          </h1>
 
+          <p>
+            GDDES provides preliminary guidance on gynaecological health
+            concerns through symptom-based prediction and voice assistance.
+          </p>
 
-{% block navbar %}
-    <li class="nav-item">
-        <a class="nav-link active" href="{{url_for('home')}}">Home</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link" href="{{url_for('model')}}">Model</a>
-  </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{{url_for('prediction')}}">Prediction</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{{url_for('voice')}}">Voice</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{{url_for('index')}}">Logout</a>
-    </li>
-{% endblock %}
+          <div class="gddes-hero-actions">
+            <a href="{{ url_for('prediction') }}" class="gddes-btn">
+              Start Prediction
+              <i class="bi bi-arrow-right"></i>
+            </a>
 
-{% block content %}
-  <div class="page-heading">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-7 align-self-center">
-          <div class="caption  header-text">
-            <div class="line-dec"></div>
-            <h2 style="margin-top: 300px;color: rgb(6, 206, 233);">WELCOME!</em></h2>
+            <a href="{{ url_for('voice') }}" class="gddes-secondary-btn">
+              <i class="bi bi-mic"></i>
+              Voice Assistance
+            </a>
           </div>
-          <h2 style="color: rgb(66, 10, 156);font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">Gynaecological Disease Diagnosis Expert System</h2>
+
+          <div class="gddes-hero-note">
+            <i class="bi bi-shield-check"></i>
+            For preliminary guidance and educational support.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 col-md-12 order-1 order-lg-2">
+        <div class="gddes-hero-visual">
+          <div class="gddes-hero-image">
+            <img
+              src="{{ url_for('static', filename='imgs/Surgeon.jpg') }}"
+              alt="Healthcare professionals providing medical care"
+            />
+          </div>
+
+          <h3>Better Awareness</h3>
+
+          <p>Take an informed first step towards understanding your health.</p>
         </div>
       </div>
     </div>
   </div>
-
-{% endblock %}
+</section>
+{% endblock %} ```

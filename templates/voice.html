@@ -1,134 +1,158 @@
-{% extends 'index.html' %} {% block extra_styles %}
-<link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-/>
-
-<style>
-  body {
-    background-image: url("/static/imgs/Surgeon.jpg");
-  }
-
-  .voice-container {
-    background-color: rgba(57, 118, 175, 0.9);
-    padding: 40px;
-    border-radius: 10px;
-    text-align: center;
-    margin-top: 150px;
-    margin-bottom: 50px;
-  }
-
-  .voice-container button {
-    font-size: 1.2rem;
-    padding: 12px 22px;
-    margin: 10px;
-    border: none;
-    border-radius: 5px;
-    color: white;
-    cursor: pointer;
-  }
-
-  #talkButton {
-    background-color: #4caf50;
-  }
-
-  #stopButton {
-    background-color: #d9534f;
-  }
-
-  #status {
-    color: white;
-    margin-top: 20px;
-  }
-
-  .review {
-    margin-top: 30px;
-    color: wheat;
-    overflow-wrap: anywhere;
-  }
-</style>
-{% endblock %} {% block navbar %}
+{% extends 'index.html' %} {% block navbar %}
 <li class="nav-item">
-  <a class="nav-link" href="{{url_for('home')}}">Home</a>
+  <a class="nav-link" href="{{ url_for('home') }}">Home</a>
 </li>
 <li class="nav-item">
-  <a class="nav-link" href="{{url_for('model')}}">Model</a>
+  <a class="nav-link" href="{{ url_for('model') }}">Model</a>
 </li>
 <li class="nav-item">
-  <a class="nav-link" href="{{url_for('prediction')}}">Prediction</a>
+  <a class="nav-link" href="{{ url_for('prediction') }}">Prediction</a>
 </li>
 <li class="nav-item">
-  <a class="nav-link active" href="{{url_for('voice')}}">Voice</a>
+  <a class="nav-link active" href="{{ url_for('voice') }}">Voice</a>
 </li>
 <li class="nav-item">
-  <a class="nav-link" href="{{url_for('index')}}">Logout</a>
+  <a class="nav-link" href="{{ url_for('index') }}">Logout</a>
 </li>
 {% endblock %} {% block content %}
-<div class="container voice-container">
-  <h1>Translate Voice to Text</h1>
+<section class="voice-section">
+  <div class="container">
+    <div class="voice-heading">
+      <span class="voice-eyebrow">
+        <i class="bi bi-mic"></i>
+        GDDES Voice Assistance
+      </span>
 
-  <form id="voiceForm" action="{{ url_for('voice') }}" method="POST">
-    <select
-      name="language"
-      id="language"
-      required
-      style="font-size: 1.2rem; padding: 10px; border-radius: 5px"
-    >
-      <option value="">Select Language</option>
-      <option value="hi">Hindi</option>
-      <option value="bn">Bengali</option>
-      <option value="ta">Tamil</option>
-      <option value="te">Telugu</option>
-      <option value="kn">Kannada</option>
-      <option value="ml">Malayalam</option>
-      <option value="gu">Gujarati</option>
-      <option value="mr">Marathi</option>
-      <option value="or">Odia</option>
-      <option value="pa">Punjabi</option>
-      <option value="as">Assamese</option>
-      <option value="sd">Sindhi</option>
-      <option value="ur">Urdu</option>
-      <option value="ne">Nepali</option>
-    </select>
+      <h1>Voice Translation</h1>
 
-    <input type="hidden" name="transcript" id="transcript" />
-
-    <div>
-      <button type="button" id="talkButton">
-        <i class="fas fa-microphone"></i> Start Recording
-      </button>
-
-      <button type="button" id="stopButton" disabled>
-        <i class="fas fa-stop"></i> Stop
-      </button>
+      <div class="voice-description">
+        Speak in your preferred language and let GDDES convert your speech into
+        English.
+      </div>
     </div>
-  </form>
 
-  <p id="status">Select a language and click Start Recording.</p>
+    <div class="voice-card">
+      <div class="voice-icon">
+        <i class="bi bi-soundwave"></i>
+      </div>
 
-  {% if error %}
-  <div class="review">{{ error }}</div>
-  {% endif %} {% if translated_text %}
-  <div class="review">
-    <h3>Your spoken words:</h3>
-    <p>{{ my_text }}</p>
+      <h2>Translate Voice to Text</h2>
 
-    <h3>Translated text in English:</h3>
-    <p>{{ translated_text }}</p>
+      <div class="voice-instruction">
+        Select your language, start recording and speak clearly.
+      </div>
 
-    <h3>Most similar review:</h3>
-    <p>{{ most_similar_review }}</p>
+      <form id="voiceForm" action="{{ url_for('voice') }}" method="post">
+        <div class="voice-form-group">
+          <label for="language">Choose Your Language</label>
+
+          <select
+            name="language"
+            id="language"
+            class="gddes-language-select"
+            required
+          >
+            <option value="">Select Language</option>
+            <option value="hi">Hindi</option>
+            <option value="bn">Bengali</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+            <option value="kn">Kannada</option>
+            <option value="ml">Malayalam</option>
+            <option value="gu">Gujarati</option>
+            <option value="mr">Marathi</option>
+            <option value="or">Odia</option>
+            <option value="pa">Punjabi</option>
+            <option value="as">Assamese</option>
+            <option value="sd">Sindhi</option>
+            <option value="ur">Urdu</option>
+            <option value="ne">Nepali</option>
+            <option value="de">German</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+
+        <input type="hidden" name="transcript" id="transcript" />
+
+        <div class="voice-controls">
+          <button type="button" id="talkButton" class="voice-start">
+            <i class="bi bi-mic-fill"></i>
+            Start Recording
+          </button>
+
+          <button type="button" id="stopButton" class="voice-stop" disabled>
+            <i class="bi bi-stop-fill"></i>
+            Stop Recording
+          </button>
+        </div>
+      </form>
+
+      <div id="status" class="voice-status" aria-live="polite">
+        <i class="bi bi-info-circle"></i>
+        Select a language and click Start Recording.
+      </div>
+
+      {% if error %}
+      <div class="voice-error" role="alert">
+        <i class="bi bi-exclamation-circle-fill"></i>
+        {{ error }}
+      </div>
+      {% endif %} {% if translated_text %}
+      <div class="voice-results">
+        <h3>
+          <i class="bi bi-chat-left-text"></i>
+          Translation Results
+        </h3>
+
+        <div class="voice-result-item">
+          <strong>Your Spoken Words</strong>
+          <div>{{ my_text }}</div>
+        </div>
+
+        <div class="voice-result-item">
+          <strong>Translated Text in English</strong>
+          <div>{{ translated_text }}</div>
+        </div>
+
+        <div class="voice-result-item">
+          <strong>Most Similar Review</strong>
+          <div>{{ most_similar_review }}</div>
+        </div>
+
+        {% if audio_ready %}
+        <div class="voice-audio-section">
+          <strong>
+            <i class="bi bi-volume-up"></i>
+            Audio Playback
+          </strong>
+
+          <audio controls class="gddes-audio-player">
+            <source
+              src="{{ url_for('static', filename='saves_audio/output.mp3') }}"
+              type="audio/mpeg"
+            />
+            Your browser does not support audio playback.
+          </audio>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="voice-disclaimer">
+      <i class="bi bi-shield-check"></i>
+      <div>
+        <strong>Privacy and Medical Notice</strong>
+        <div>
+          This tool provides voice-based language assistance. Avoid sharing
+          unnecessary personal medical information. The translation and matching
+          results are preliminary and should not replace professional medical
+          advice.
+        </div>
+      </div>
+    </div>
   </div>
-  {% endif %} {% if audio_ready %}
-  <audio controls style="width: 100%; margin-top: 20px">
-    <source
-      src="{{ url_for('static', filename='saves_audio/output.mp3') }}"
-      type="audio/mpeg"
-    />
-    Your browser does not support audio playback.
-  </audio>
-  {% endif %}
-</div>
+</section>
 
 <script>
   const talkButton = document.getElementById("talkButton");
@@ -159,6 +183,8 @@
     sd: "sd-IN",
     ur: "ur-PK",
     ne: "ne-NP",
+    de: "de-DE",
+    en: "en-US",
   };
 
   if (!SpeechRecognition) {
