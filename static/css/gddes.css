@@ -1339,7 +1339,7 @@ a {
   display: flex;
   align-items: center;
   padding: 65px 0;
-  background: #f8fafc;
+
   overflow: hidden;
 }
 
@@ -1383,7 +1383,7 @@ a {
 
 .public-hero-description {
   max-width: 510px;
-  color: #64748b;
+  color: #111111;
   font-size: 16px;
   line-height: 1.9;
   margin-bottom: 28px;
@@ -1422,7 +1422,7 @@ a {
   align-items: center;
   gap: 9px;
   margin-top: 28px;
-  color: #64748b;
+  color: #111111;
   font-size: 13px;
 }
 
@@ -1453,8 +1453,10 @@ a {
 
 @media (max-width: 991px) {
   .public-hero {
-    min-height: auto;
+    min-height: calc(100vh - 80px);
     padding: 55px 0;
+    background-position: center center;
+    background-size: cover;
   }
 
   .public-hero-visual {
@@ -1470,7 +1472,10 @@ a {
 
 @media (max-width: 575px) {
   .public-hero {
+    min-height: calc(100vh - 75px);
     padding: 35px 0 45px;
+    background-position: center center;
+    background-size: cover;
   }
 
   .public-hero-row {
@@ -1507,6 +1512,22 @@ a {
   .public-hero-visual img {
     height: 260px;
   }
+  .public-hero {
+    background-position: center center;
+    background-size: cover;
+  }
+}
+
+/* Background for logged-out public homepage only */
+body:has(.public-hero) {
+  background:
+    linear-gradient(rgba(248, 250, 252, 0.22), rgba(248, 250, 252, 0.22)),
+    url("/static/imgs/background2.jpg") center center / cover fixed no-repeat;
+}
+
+/* Keep the hero section transparent */
+.public-hero {
+  background: transparent !important;
 }
 
 /* =====================================
@@ -1557,7 +1578,7 @@ a {
 }
 
 .about-intro {
-  color: #e02020;
+  color: #000000;
   font-size: 16px;
   line-height: 1.7;
 }
@@ -1926,4 +1947,15 @@ a {
     font-size: 14px;
     line-height: 1.75;
   }
+}
+/* Full-page background for logged-in dashboard only */
+body:has(.gddes-hero) {
+  background:
+    linear-gradient(90deg, rgba(10, 35, 55, 0.88), rgba(10, 35, 55, 0.65)),
+    url("/static/imgs/Surgeon.jpg") center center / cover fixed no-repeat;
+}
+
+body:has(.gddes-hero) .gddes-hero {
+  background: transparent !important;
+  min-height: calc(100vh - 80px);
 }
