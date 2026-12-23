@@ -100,40 +100,59 @@ https://www.tooplate.com/view/2127-little-fashion
       </nav>
 
       {% block content %}
-      <section class="slick-slideshow">
-        <div class="slick-custom">
-          <img
-            src="/static/images/slideshow/medium-shot-business-women-high-five.jpeg"
-            class="img-fluid"
-            alt=""
-          />
-
-          <div class="slick-bottom">
-            <div class="container">
-              <div class="row">
-                <div class="col-lg-10 col-8">
-                  <h1 class="slick-title">
-                    Gynaecological Disease Diagnosis Expert System
-                  </h1>
-
-                  <p class="lead text-white mt-lg-3 mb-lg-5">
-                    Gynaecological Disease Diagnosis Expert System
-                  </p>
-
-                  <a href="{{url_for('register')}}" class="btn custom-btn"
-                    >Regsiter</a
-                  >
+      <section class="public-hero">
+        <div class="container">
+          <div class="row align-items-center public-hero-row">
+            <!-- Left: Hero content -->
+            <div class="col-lg-6 col-md-12">
+              <div class="public-hero-content">
+                <div class="public-hero-label">
+                  <i class="bi bi-heart-pulse"></i>
+                  Healthcare Support System
                 </div>
+
+                <h1>
+                  Understand Your Health.
+                  <span>Take the First Step.</span>
+                </h1>
+
+                <div class="public-hero-description">
+                  GDDES provides preliminary guidance on gynaecological health
+                  concerns through symptom-based prediction and voice
+                  assistance.
+                </div>
+
+                <div class="public-hero-actions">
+                  <a href="{{ url_for('register') }}" class="public-hero-btn">
+                    Register Now
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+
+                <div class="public-hero-note">
+                  <i class="bi bi-shield-check"></i>
+                  For preliminary guidance and educational support.
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Healthcare image -->
+            <div class="col-lg-6 col-md-12">
+              <div class="public-hero-visual">
+                <img
+                  src="{{ url_for('static', filename='imgs/Surgeon.jpg') }}"
+                  alt="Healthcare professionals providing medical care"
+                />
               </div>
             </div>
           </div>
         </div>
       </section>
-      {% endblock %} {% if message %}
+      {% endblock %}
+
       <script>
         alert("{{message}}");
       </script>
-      {% endif %}
 
       <!-- JAVASCRIPT FILES -->
       <script src="/static/js/jquery.min.js"></script>

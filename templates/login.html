@@ -1,58 +1,278 @@
-{% extends 'index.html' %}
+{% extends 'index.html' %} {% block extra_styles %}
+<style>
+  /* =====================================
+   LOGIN PAGE
+===================================== */
 
-{% block navbar %}
-    <li class="nav-item">
-        <a class="nav-link" href="{{url_for('index')}}">Home</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{{url_for('about')}}">About</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{{url_for('register')}}">Register</a>
-    </li>
-    <li class="nav-item active">
-        <a class="nav-link" href="{{url_for('login')}}">Login</a>
-    </li>
-{% endblock %}
-{% block content %}
+  html,
+  body {
+    min-height: 100%;
+    margin: 0;
+  }
 
-<section class="sign-in-form section-padding" style="background-image: url('/static/imgs/Surgeon.jpg'); height: 100%;">]
-    <div class="container">
-        <div class="row">
+  body {
+    background:
+      linear-gradient(rgba(10, 30, 48, 0.5), rgba(10, 30, 48, 0.5)),
+      url("/static/imgs/Surgeon.jpg") center center / cover fixed no-repeat;
+  }
 
-            <div class="col-lg-8 mx-auto col-12">
+  main {
+    min-height: 100vh;
+    background: transparent;
+  }
 
-                <h1 class="hero-title text-center mb-5">Login In</h1>
+  .login-section {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 15px;
+    background: transparent;
+  }
 
-                <div class="row">
-                    <div class="col-lg-8 col-11 mx-auto">
-                        <form action="{{url_for('login')}}" role="form" method="post">
+  .login-card {
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+    padding: 42px 40px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+  }
 
-                            <div class="form-floating mb-4 p-0">
-                                <input type="email" name="email" id="email" pattern="[^ @]*@[^ @]*" class="form-control" placeholder="Email address" required>
+  /* Heading */
 
-                                <label for="email">Email address</label>
-                            </div>
+  .login-heading {
+    margin-bottom: 32px;
+    text-align: center;
+  }
 
-                            <div class="form-floating p-0">
-                                <input type="password" name="password" id="password" class="form-control" placeholder="Password" required>
+  .login-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    margin-bottom: 18px;
+    border-radius: 30px;
+    background: #e6f4f1;
+    color: #0f766e;
+    font-size: 13px;
+    font-weight: 600;
+  }
 
-                                <label for="password">Password</label>
-                            </div>
+  .login-heading h1 {
+    margin-bottom: 12px;
+    color: #16324f;
+    font-size: 34px;
+    font-weight: 800;
+  }
 
-                            <button type="submit" class="btn custom-btn form-control mt-4 mb-3">
-                                Sign in
-                            </button>
+  .login-heading h1 span {
+    color: #0f766e;
+  }
 
-                            <p class="text-center">Don’t have an account? <a href="{{url_for('register')}}">Create One</a></p>
+  .login-heading .login-description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+  }
 
-                        </form>
-                    </div>
-                </div>
-                
-            </div>
+  /* Form */
 
+  .login-form .form-floating {
+    margin-bottom: 20px;
+  }
+
+  .login-form .form-control {
+    height: 58px;
+    border: 1px solid #dbe3eb;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #16324f;
+    font-size: 14px;
+    box-shadow: none;
+  }
+
+  .login-form .form-control:focus {
+    border-color: #0f766e;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+  }
+
+  .login-form .form-floating label {
+    color: #64748b;
+    font-size: 14px;
+  }
+
+  /* Submit button */
+
+  .login-submit {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 9px;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .login-submit:hover {
+    background: #115e59;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  /* Register link */
+
+  .login-register-link {
+    margin-top: 25px;
+    margin-bottom: 0;
+    color: #64748b;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .login-register-link a {
+    color: #0f766e;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .login-register-link a:hover {
+    color: #115e59;
+    text-decoration: underline;
+  }
+
+  /* Mobile */
+
+  @media (max-width: 575px) {
+    body {
+      background-attachment: scroll;
+      background-position: center top;
+    }
+
+    .login-section {
+      min-height: calc(100vh - 75px);
+      padding: 45px 15px 35px;
+      align-items: flex-start;
+      margin-top: 5rem;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 100%;
+      padding: 30px 20px;
+      border-radius: 16px;
+    }
+
+    .login-heading {
+      margin-bottom: 25px;
+    }
+
+    .login-label {
+      margin-bottom: 14px;
+    }
+
+    .login-heading h1 {
+      font-size: 29px;
+    }
+
+    .login-form .form-control {
+      height: 55px;
+    }
+
+    .login-register-link {
+      font-size: 13px;
+    }
+  }
+</style>
+{% endblock %} {% block navbar %}
+
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+</li>
+
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('about') }}">About</a>
+</li>
+
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('register') }}">Register</a>
+</li>
+
+<li class="nav-item">
+  <a class="nav-link active" href="{{ url_for('login') }}">Login</a>
+</li>
+
+{% endblock %} {% block content %}
+
+<section class="login-section">
+  <div class="container">
+    <div class="login-card">
+      <div class="login-heading">
+        <div class="login-label">
+          <i class="bi bi-shield-lock"></i>
+          Welcome Back
         </div>
+
+        <h1>Log <span>In</span></h1>
+
+        <div class="login-description">
+          Sign in to access your GDDES healthcare support account.
+        </div>
+      </div>
+
+      <form
+        action="{{ url_for('login') }}"
+        class="login-form"
+        role="form"
+        method="post"
+      >
+        <div class="form-floating">
+          <input
+            type="email"
+            name="email"
+            id="email"
+            pattern="[^ @]*@[^ @]*"
+            class="form-control"
+            placeholder="Email address"
+            required
+          />
+
+          <label for="email">Email address</label>
+        </div>
+
+        <div class="form-floating">
+          <input
+            type="password"
+            name="password"
+            id="password"
+            class="form-control"
+            placeholder="Password"
+            required
+          />
+
+          <label for="password">Password</label>
+        </div>
+
+        <button type="submit" class="login-submit">
+          Sign In
+          <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+
+        <div class="login-register-link">
+          Don't have an account?
+          <a href="{{ url_for('register') }}">Create One</a>
+        </div>
+      </form>
     </div>
+  </div>
 </section>
+
 {% endblock %}
