@@ -1,4 +1,6 @@
 from flask import Flask,render_template, url_for, redirect, request, session
+from dotenv import load_dotenv
+load_dotenv()
 from werkzeug.security import generate_password_hash, check_password_hash
 import mysql.connector,os ,re , joblib
 import pandas as pd
@@ -50,7 +52,7 @@ def get_db_connection():
         "MYSQLDATABASE": database
     }
 
-    missing = [key for key, value in required.items() if not value]
+    missing = [key for key, value in required.items() if value is None]
 
     if missing:
         raise RuntimeError(
