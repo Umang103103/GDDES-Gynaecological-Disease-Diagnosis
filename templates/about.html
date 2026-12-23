@@ -1,126 +1,199 @@
-{% extends 'index.html' %}
+{% extends 'index.html' %} {% block navbar %}
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link active" href="{{ url_for('about') }}">About</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('register') }}">Register</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+</li>
+{% endblock %} {% block content %}
 
-{% block navbar %}
-    <li class="nav-item">
-        <a class="nav-link" href="{{url_for('index')}}">Home</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link active" href="{{url_for('about')}}">About</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{{url_for('register')}}">Register</a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{{url_for('login')}}">Login</a>
-    </li>
-{% endblock %}
+<section class="about-section">
+  <div class="container">
+    <!-- Page heading -->
+    <div class="about-heading">
+      <div class="about-label">
+        <i class="bi bi-info-circle"></i>
+        About the Project
+      </div>
 
-{% block content %}
-<section class="about section-padding">s
-    <div class="container">
-        <div class="row">
+      <h1>
+        Gynaecological Disease
+        <span>Diagnosis Expert System</span>
+      </h1>
 
-            <div class="col-12 text-center">
-                <h2 class="mb-5">Gynaecological Disease Diagnosis Expert System </h2>
-            </div>
-
-            <div class="col-lg-2 col-12 mt-auto mb-auto">
-                <ul class="nav nav-pills mb-5 mx-auto justify-content-center align-items-center" id="pills-tab" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Introduction</button>
-                    </li>
-
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="pills-youtube-tab" data-bs-toggle="pill" data-bs-target="#pills-youtube" type="button" role="tab" aria-controls="pills-youtube" aria-selected="true">Statement about the Problem</button>
-                    </li>
-
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="pills-skill-tab" data-bs-toggle="pill" data-bs-target="#pills-skill" type="button" role="tab" aria-controls="pills-skill" aria-selected="false">Objective of the Project</button>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="col-lg-10 col-12">
-                <div class="tab-content mt-2" id="pills-tabContent">
-                    <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
-
-                        <div class="row">
-                            <div class="col-lg-7 col-12">
-                                <img src="/static/imgs/medic2.jpg" class="img-fluid" alt="">
-                            </div>
-
-                            <div class="col-lg-5 col-12">
-                                <div class="d-flex flex-column h-100 ms-lg-4 mt-lg-0 mt-5">
-                                    <h5 class="mb-3">Gynaecological  <span>Disease</span> <br>Diagnosis <span> Expert System</h5>
-
-                                    <p>
-                                        The Gynaecological Disease Diagnosis Expert System (GDDES) uses machine learning and natural language processing to diagnose Urinary Tract Infection (UTI) and Polycystic Ovary Syndrome (PCOS). It combines classical methods </p>
-
-                                    <div class="mt-2 mt-lg-auto">
-                                        <a href="about.html" class="custom-link mb-2">
-                                            Learn more about us
-                                            <i class="bi-arrow-right ms-2"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tab-pane fade" id="pills-youtube" role="tabpanel" aria-labelledby="pills-youtube-tab">
-
-                        <div class="row">
-                            <div class="col-lg-7 col-12">
-                                <div class="ratio ratio-16x9">
-                                    <img src="static\imgs\medic.jpg" title="medic.jpg" class="img-fluid" allowfullscreen></img>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-5 col-12">
-                                <div class="d-flex flex-column h-100 ms-lg-4 mt-lg-0 mt-5">
-                                    <h4 class="mb-3"> Problem Statement </h4>
-
-                                    <p>Current diagnostic methods for gynaecological disorders like UTI and PCOS are subjective and error-prone, relying on traditional machine learning algorithms that lack precision. Enhancing accuracy and efficiency is a challenge. Advanced algorithms and Natural Language Processing (NLP) could improve diagnostic practices.</p>
-                                    <!-- <div class="mt-2 mt-lg-auto">
-                                        <a href="contact.html" class="custom-link mb-2">
-                                            Work with us
-                                            <i class="bi-arrow-right ms-2"></i>
-                                        </a>
-                                    </div> -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tab-pane fade" id="pills-skill" role="tabpanel" aria-labelledby="pills-skill-tab">
-                        <div class="row">
-                            <div class="col-lg-7 col-12">
-                                <img src="static\imgs\Surgeon.jpg" class="img-fluid" alt="">
-                            </div>
-
-                            <div class="col-lg-5 col-12">
-                                <div class="d-flex flex-column h-100 ms-lg-4 mt-lg-0 mt-5">
-                                    <h4 class="mb-3">Objective of the Project</h4>
-
-                                    <p>It will compare traditional and advanced algorithms to improve diagnostic accuracy. The goal is to provide a reliable, data-driven tool for healthcare professionals that reduces errors and diagnostic time.</p>
-
-                                    </div>
-                                    
-                                    <!-- <div class="mt-2 mt-lg-auto">
-                                        <a href="products.html" class="custom-link mb-2">
-                                            Explore products
-                                            <i class="bi-arrow-right ms-2"></i>
-                                        </a>
-                                    </div> -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
+      <div class="about-intro">
+        Learn about the project, the problems it addresses, and its main
+        objectives.
+      </div>
     </div>
+
+    <!-- Main layout -->
+    <div class="about-layout">
+      <!-- Tab navigation -->
+      <div
+        class="about-tabs"
+        role="tablist"
+        aria-label="About project sections"
+      >
+        <button
+          class="about-tab active"
+          type="button"
+          data-about-target="pills-home"
+          aria-selected="true"
+        >
+          <i class="bi bi-house-heart"></i>
+          <span>Introduction</span>
+          <i class="bi bi-arrow-right"></i>
+        </button>
+
+        <button
+          class="about-tab"
+          type="button"
+          data-about-target="pills-youtube"
+          aria-selected="false"
+        >
+          <i class="bi bi-exclamation-circle"></i>
+          <span>Problem Statement</span>
+          <i class="bi bi-arrow-right"></i>
+        </button>
+
+        <button
+          class="about-tab"
+          type="button"
+          data-about-target="pills-skill"
+          aria-selected="false"
+        >
+          <i class="bi bi-bullseye"></i>
+          <span>Project Objectives</span>
+          <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- Tab content -->
+      <div class="tab-content about-content" id="pills-tabContent">
+        <!-- Introduction -->
+        <div
+          class="tab-pane fade show active"
+          id="pills-home"
+          role="tabpanel"
+          aria-labelledby="pills-home-tab"
+          tabindex="0"
+        >
+          <div class="about-image-panel about-intro-bg">
+            <div class="about-overlay-content">
+              <div class="about-content-label">Introduction</div>
+
+              <h2>
+                Understanding the
+                <span>GDDES Project</span>
+              </h2>
+
+              <div class="about-description">
+                The Gynaecological Disease Diagnosis Expert System (GDDES) uses
+                machine learning and natural language processing to provide
+                preliminary guidance on Urinary Tract Infection (UTI) and
+                Polycystic Ovary Syndrome (PCOS).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Problem Statement -->
+        <div
+          class="tab-pane fade"
+          id="pills-youtube"
+          role="tabpanel"
+          aria-labelledby="pills-youtube-tab"
+          tabindex="0"
+        >
+          <div class="about-image-panel about-problem-bg">
+            <div class="about-overlay-content">
+              <div class="about-content-label">Problem Statement</div>
+
+              <h2>
+                Addressing Diagnostic
+                <span>Challenges</span>
+              </h2>
+
+              <div class="about-description">
+                Current diagnostic methods for gynaecological disorders like UTI
+                and PCOS can be subjective and error-prone. Traditional machine
+                learning algorithms may also lack the precision needed. Advanced
+                algorithms and Natural Language Processing (NLP) could improve
+                diagnostic practices.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Objectives -->
+        <div
+          class="tab-pane fade"
+          id="pills-skill"
+          role="tabpanel"
+          aria-labelledby="pills-skill-tab"
+          tabindex="0"
+        >
+          <div class="about-image-panel about-objectives-bg">
+            <div class="about-overlay-content">
+              <div class="about-content-label">Project Objectives</div>
+
+              <h2>
+                Improving Healthcare
+                <span>Support</span>
+              </h2>
+
+              <div class="about-description">
+                The project aims to compare traditional and advanced algorithms
+                to improve diagnostic accuracy. Its goal is to provide a
+                reliable, data-driven tool for healthcare professionals that
+                reduces errors and diagnostic time.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const tabButtons = document.querySelectorAll(".about-tab");
+    const tabPanels = document.querySelectorAll("#pills-tabContent .tab-pane");
+
+    tabButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        const targetId = button.dataset.aboutTarget;
+
+        // Update active buttons
+        tabButtons.forEach(function (tab) {
+          tab.classList.remove("active");
+          tab.setAttribute("aria-selected", "false");
+        });
+
+        button.classList.add("active");
+        button.setAttribute("aria-selected", "true");
+
+        // Show selected content
+        tabPanels.forEach(function (panel) {
+          panel.classList.remove("show", "active");
+        });
+
+        const targetPanel = document.getElementById(targetId);
+
+        if (targetPanel) {
+          targetPanel.classList.add("show", "active");
+        }
+      });
+    });
+  });
+</script>
+
 {% endblock %}
