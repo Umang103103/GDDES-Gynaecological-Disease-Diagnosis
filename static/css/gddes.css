@@ -101,6 +101,110 @@ a {
   color: var(--gddes-primary);
 }
 
+/* Hamburger menu */
+
+.gddes-navbar .navbar-toggler {
+  border: none;
+  box-shadow: none;
+  padding: 8px;
+}
+
+.gddes-toggler-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 25px;
+  height: 25px;
+}
+
+.gddes-toggler-icon span {
+  width: 100%;
+  height: 2px;
+  background: var(--gddes-secondary);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* Transform hamburger into cross */
+
+.gddes-navbar
+  .navbar-toggler[aria-expanded="true"]
+  .gddes-toggler-icon
+  span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.gddes-navbar
+  .navbar-toggler[aria-expanded="true"]
+  .gddes-toggler-icon
+  span:nth-child(2) {
+  opacity: 0;
+}
+
+.gddes-navbar
+  .navbar-toggler[aria-expanded="true"]
+  .gddes-toggler-icon
+  span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =====================================================
+   FULL-SCREEN MOBILE NAVIGATION
+===================================================== */
+
+@media (max-width: 991px) {
+  .gddes-navbar .navbar-collapse {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 80px);
+    padding: 45px 25px;
+    background: var(--gddes-white);
+    z-index: 999;
+    overflow-y: auto;
+    border-top: 1px solid var(--gddes-border);
+
+    /* Remove Bootstrap's height animation */
+    transition: none !important;
+  }
+
+  /* Prevent the intermediate half-open state */
+  .gddes-navbar .navbar-collapse.collapsing {
+    height: calc(100vh - 80px) !important;
+    transition: none !important;
+    overflow-y: auto;
+  }
+
+  .gddes-navbar .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    width: 100%;
+  }
+
+  .gddes-navbar .nav-item {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+
+  .gddes-navbar .nav-link {
+    display: block;
+    padding: 17px 20px !important;
+    border-radius: 10px;
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  body:has(.gddes-navbar .navbar-collapse.show) {
+    overflow: hidden;
+  }
+}
+
 /* 4. BUTTONS
 ===================================================== */
 
@@ -140,7 +244,7 @@ a {
   border: 1px solid var(--gddes-border);
   border-radius: 9px;
 
-  color: var(--gddes-secondary);
+  color: #dbe0e5;
   font-weight: 600;
 
   transition: 0.25s ease;
@@ -157,12 +261,11 @@ a {
 
 .gddes-hero {
   position: relative;
-
   display: flex;
   align-items: center;
 
-  min-height: calc(100vh - 90px);
-  margin-top: 90px;
+  min-height: calc(100vh - 80px);
+  margin-top: 56px;
   padding: 60px 0;
 
   background:
@@ -720,7 +823,7 @@ a {
 
 .model-heading h1 {
   margin-bottom: 12px;
-  color: var(--gddes-secondary);
+  color: #f8f9fa;
   font-size: clamp(32px, 4vw, 44px);
   font-weight: 800;
 }
