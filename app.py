@@ -273,6 +273,8 @@ def prediction():
 
     return render_template('prediction.html')
 
+
+
 @app.route('/voice', methods=["GET", "POST"])
 def voice():
     if request.method == "POST":
@@ -293,7 +295,9 @@ def voice():
             'as': 'Assamese',
             'sd': 'Sindhi',
             'ur': 'Urdu',
-            'ne': 'Nepali'
+            'ne': 'Nepali',
+            'de': 'German',
+            'en': 'English'
         }
 
         if language_code not in supported_languages:
@@ -309,11 +313,16 @@ def voice():
             )
 
         try:
-            # Translate recognized speech into English
             translator = Translator()
-            translated_text = translator.translate(
-                my_text, dest="en"
-            ).text
+
+            # English input does not need translation.
+            if language_code == 'en':
+                translated_text = my_text
+            else:
+                translated_text = translator.translate(
+                    my_text,
+                    dest="en"
+                ).text
 
             # Preprocess text for review comparison
             def preprocess_text(text):
@@ -328,7 +337,7 @@ def voice():
                 ]
                 return ' '.join(processed)
 
-            # Find the most similar review using TF-IDF
+            # Find the most similar English review
             def find_most_similar_review(input_text, reviews_df):
                 processed_input = preprocess_text(input_text)
 
@@ -356,12 +365,14 @@ def voice():
                 translated_text, df
             )
 
-            # Translate the matching review into the selected language
-            translator2 = Translator()
-            translated_text2 = translator2.translate(
-                most_similar_review,
-                dest=language_code
-            ).text
+            # Translate the review into the selected language.
+            if language_code == 'en':
+                translated_text2 = most_similar_review
+            else:
+                translated_text2 = translator.translate(
+                    most_similar_review,
+                    dest=language_code
+                ).text
 
             # Generate spoken response
             audio_directory = os.path.join(
@@ -388,7 +399,7 @@ def voice():
                 audio_ready=True
             )
 
-        except Exception as error:
+        except Exception:
             app.logger.exception("Voice processing failed")
             return render_template(
                 'voice.html',
